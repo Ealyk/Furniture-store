@@ -1,11 +1,15 @@
 package com.example.furniturestore
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import data.database.AppDataBase
+import kotlinx.coroutines.launch
+import presentation.login.LoginFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -18,6 +22,15 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val db = AppDataBase.getInstance(this)
+        if (savedInstanceState == null) {
+
+            supportFragmentManager
+                .beginTransaction()
+                .replace(
+                    R.id.main,
+                    LoginFragment()
+                )
+                .commit()
+        }
     }
 }

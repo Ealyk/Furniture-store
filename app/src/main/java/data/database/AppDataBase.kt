@@ -4,18 +4,22 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import data.dao.FurnitureDao
 import data.dao.UserDao
+import data.entity.FurnitureEntity
 import data.entity.UserEntity
 
 @Database (
     entities = [
-        UserEntity::class
+        UserEntity::class,
+        FurnitureEntity::class
     ],
-    version = 1
+    version = 2
 )
 abstract class AppDataBase: RoomDatabase() {
 
     abstract fun userDao(): UserDao
+    abstract fun furnitureDao(): FurnitureDao
 
     companion object {
 
@@ -31,7 +35,9 @@ abstract class AppDataBase: RoomDatabase() {
                     context.applicationContext,
                     AppDataBase::class.java,
                     "furniture_db"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
 
                 INSTANCE = instance
 

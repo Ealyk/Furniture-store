@@ -17,7 +17,10 @@ interface UserDao {
             WHERE login=:login
         """
     )
-    suspend fun getUsersByLogin(
-        login: String
-    ): UserEntity?
+    suspend fun getUserByLogin(login: String): UserEntity?
+
+    @Query("SELECT * FROM users")
+    suspend fun getAllUsers(): List<UserEntity>
+
+
 }
